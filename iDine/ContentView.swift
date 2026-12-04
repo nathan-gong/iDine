@@ -30,6 +30,7 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(Order())
+        .environmentObject(Favorites())
 }
 
 #Playground {

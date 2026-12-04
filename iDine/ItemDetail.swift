@@ -9,8 +9,13 @@ import SwiftUI
 
 struct ItemDetail: View {
     @EnvironmentObject var order: Order
+    @EnvironmentObject var favorites: Favorites
 
     let item: MenuItem
+
+    var isFavorite: Bool {
+        favorites.contains(item)
+    }
 
     var body: some View {
         VStack {
@@ -27,14 +32,31 @@ struct ItemDetail: View {
             }
             Text(item.description)
                 .padding()
-            Button("Order This") {
+            Button {
                 order.add(item: item)
+            } label: {
+                Label("Order This", systemImage: "cart.badge.plus")
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 32)
+                    .padding(.vertical, 14)
+                    .background(.orange.gradient, in: .capsule)
+                    .shadow(color: .orange.opacity(0.4), radius: 8, y: 4)
             }
-            .buttonStyle(.borderedProminent)
             Spacer()
         }
         .navigationTitle(item.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            Button {
+                favorites.toggle(item)
+            } label: {
+                Label(
+                    isFavorite ? "Remove Favorite" : "Favorite",
+                    systemImage: isFavorite ? "heart.fill" : "heart"
+                )
+            }
+        }
     }
 }
 
@@ -42,5 +64,6 @@ struct ItemDetail: View {
     NavigationStack {
         ItemDetail(item: MenuItem.example)
             .environmentObject(Order())
+            .environmentObject(Favorites())
     }
 }

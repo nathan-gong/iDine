@@ -13,10 +13,12 @@ struct CheckoutView: View {
     @State private var addLoyaltyDetails = false
     @State private var loyaltyNumber = ""
     @State private var tipAmount = 15
+    @State private var pickupTime = "Now"
     @State private var showingPaymentAlert = false
 
     let paymentTypes = ["Cash", "Credit Card", "iDine Points"]
     let tipAmounts = [10, 15, 20, 25, 0]
+    let pickupTimes = ["Now", "Tonight", "Tomorrow Morning"]
 
     var totalPrice: String {
         let total = Double(order.total)
@@ -52,6 +54,14 @@ struct CheckoutView: View {
                 .pickerStyle(.segmented)
             }
 
+            Section {
+                Picker("Pickup time", selection: $pickupTime) {
+                    ForEach(pickupTimes, id: \.self) {
+                        Text($0)
+                    }
+                }
+            }
+
             Section("Total: \(totalPrice)") {
                 Button("Confirm order") {
                     showingPaymentAlert.toggle()
@@ -64,7 +74,7 @@ struct CheckoutView: View {
         .alert("Order confirmed", isPresented: $showingPaymentAlert) {
             // add buttons here
         } message: {
-            Text("Your total was \(totalPrice) – thank you!")
+            Text("Your total was \(totalPrice) – thank you! Pickup: \(pickupTime).")
         }
     }
 }
